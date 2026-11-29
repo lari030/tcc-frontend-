@@ -3,7 +3,7 @@
 Front-end em **React** que consome a API Django REST do projeto de gestão de TCCs.
 
 **Disciplina:** GAC116 - Programação Web
-**Integrantes:** Nome 1, Nome 2, Nome 3
+**Integrantes:** Larissa Rocha, Gabriela Ribeiro 
 
 ## Backend utilizado
 
