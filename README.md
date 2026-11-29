@@ -2,12 +2,37 @@
 
 Front-end em **React** que consome a API Django REST do projeto de gestão de TCCs.
 
+**Disciplina:** GAC116 - Programação Web
+**Integrantes:** Nome 1, Nome 2, Nome 3
 
+## Backend utilizado
+
+Este front-end consome a API Django REST Framework do repositório:
+https://github.com/ufla-prog-web/projeto-gestao-tccs
 
 ## Como executar
 
-1. Suba o backend (`python manage.py runserver`, em http://127.0.0.1:8000).
-2. Neste projeto:
+### 1. Backend
+
+Clone o repositório do backend e, dentro da pasta dele, rode:
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+python manage.py makemigrations core
+python manage.py migrate
+python load.py
+python manage.py runserver
+```
+
+No Linux ou Mac, use `source venv/bin/activate` no lugar de `venv\Scripts\activate`.
+
+A API ficará em http://127.0.0.1:8000/api/.
+
+### 2. Front-end
+
+Em outro terminal, na pasta deste projeto:
 
 ```bash
 npm install
