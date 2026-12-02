@@ -7,18 +7,33 @@ import { ENTITIES } from './constants.js';
 
 const link = ({ isActive }) => (isActive ? 'nav-link active' : 'nav-link');
 
+const ICONS = {
+  dashboard: '📊',
+  tccs: '📚',
+  novo: '➕',
+  alunos: '🎓',
+  professores: '👨‍🏫',
+  cursos: '📖',
+  departamentos: '🏛️',
+  'unidades-academicas': '🏫',
+};
+const Icon = ({ name }) => <span className="nav-icon" aria-hidden="true">{ICONS[name] || '📁'}</span>;
+
 export default function App() {
   return (
     <div className="layout">
       <aside className="sidebar">
-        <h1 className="brand">Gestão de TCCs</h1>
+        <div className="brand-wrap">
+          <span className="brand-logo" aria-hidden="true">🎓</span>
+          <h1 className="brand">Gestão de TCCs</h1>
+        </div>
         <nav aria-label="Navegação principal">
-          <NavLink to="/" end className={link}>Dashboard</NavLink>
-          <NavLink to="/tccs" end className={link}>TCCs</NavLink>
-          <NavLink to="/tccs/novo" className={link}>Cadastrar TCC</NavLink>
+          <NavLink to="/" end className={link}><Icon name="dashboard" />Dashboard</NavLink>
+          <NavLink to="/tccs" end className={link}><Icon name="tccs" />TCCs</NavLink>
+          <NavLink to="/tccs/novo" className={link}><Icon name="novo" />Cadastrar TCC</NavLink>
           <p className="nav-group">Cadastros</p>
           {Object.entries(ENTITIES).map(([key, cfg]) => (
-            <NavLink key={key} to={`/${key}`} className={link}>{cfg.title}</NavLink>
+            <NavLink key={key} to={`/${key}`} className={link}><Icon name={key} />{cfg.title}</NavLink>
           ))}
         </nav>
       </aside>

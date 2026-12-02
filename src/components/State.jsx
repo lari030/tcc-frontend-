@@ -1,6 +1,6 @@
 // Mensagens de carregamento, erro e lista vazia
 export function Loading() {
-  return <p className="state">Carregando…</p>;
+  return <p className="state loading">Carregando…</p>;
 }
 
 export function ErrorMessage() {

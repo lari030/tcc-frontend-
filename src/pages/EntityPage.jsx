@@ -37,10 +37,15 @@ export default function EntityPage({ config }) {
   return (
     <section>
       <header className="page-header">
-        <h2>{config.title}</h2>
+        <div>
+          <h2>{config.title}</h2>
+          <p className="muted page-sub">Consulte e pesquise os registros cadastrados.</p>
+        </div>
+        <span className="count-pill">{list.length} registro(s)</span>
       </header>
 
       <div className="toolbar">
+        <div className="search">
         <input
           type="search"
           placeholder={`Buscar em ${config.title.toLowerCase()}`}
@@ -51,7 +56,7 @@ export default function EntityPage({ config }) {
             setPage(1);
           }}
         />
-        <span className="muted">{list.length} registro(s)</span>
+        </div>
       </div>
 
       {rows.error && <ErrorMessage />}
