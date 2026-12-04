@@ -24,9 +24,10 @@ function Card({ title, children }) {
   );
 }
 
-function SimpleBar({ data, horizontal }) {
+// width/height são injetados pelo ResponsiveContainer e precisam ir para o BarChart
+function SimpleBar({ data, horizontal, width, height }) {
   return (
-    <BarChart data={data} layout={horizontal ? 'vertical' : 'horizontal'} margin={{ left: horizontal ? 20 : 0 }}>
+    <BarChart width={width} height={height} data={data} layout={horizontal ? 'vertical' : 'horizontal'} margin={{ left: horizontal ? 20 : 0 }}>
       <CartesianGrid strokeDasharray="3 3" stroke="#dde2dc" />
       {horizontal ? (
         <>
